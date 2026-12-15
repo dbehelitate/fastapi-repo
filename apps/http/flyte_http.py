@@ -8,10 +8,8 @@
 import flyte
 import flyte.app
 from pathlib import Path
-
-
-#BaseHTTP build API vs SimpleHTTPRequestHandler serve files
 from http.server import HTTPServer, BaseHTTPRequestHandler
+
 
 class SimpleHandler(BaseHTTPRequestHandler):
     """Simple HTTP server handler."""
@@ -36,7 +34,7 @@ class SimpleHandler(BaseHTTPRequestHandler):
 file_name = Path(__file__).name
 app_env = flyte.app.AppEnvironment(
     name="server",
-    image=flyte.image.from_debian_base(python_version=(3, 14)),
+    image=flyte.Image.from_debian_base(python_version=(3, 14)),
     args=["python", file_name, "--server"],
     port=8000,
     resources=flyte.Resources(cpu="1", memory="512Mi"),
