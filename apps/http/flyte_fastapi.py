@@ -14,14 +14,14 @@ import flyte
 from flyte.app.extras import FastAPIAppEnvironment
 
 app = FastAPI(
-    title="FastAPI",
-    description="A minimal fastapi app",
+    title="Simple FastAPI App",
+    description="A minimal single-script FastAPI application",
     version="1.0.0",
 )
 
 @app.get("/")
 async def root():
-    return {"message": "Hell world!"}
+    return {"message": "Hello, World!"}
 
 @app.get("/health")
 async def health():
